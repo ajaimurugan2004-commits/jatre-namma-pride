@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "background": "#131313",
+                        "error-container": "#93000a",
+                        "surface-container": "#1f1f1f",
+                        "tertiary-fixed": "#ffdcc3",
+                        "surface-tint": "#ffb693",
+                        "secondary-container": "#ffdb3c",
+                        "surface": "#131313",
+                        "surface-bright": "#393939",
+                        "inverse-on-surface": "#303030",
+                        "on-primary-container": "#4b1b00",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary": "#fff9ef",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "on-secondary-fixed": "#221b00",
+                        "secondary-fixed": "#ffe16d",
+                        "on-tertiary": "#4d2600",
+                        "surface-container-low": "#1b1b1b",
+                        "on-primary-fixed-variant": "#7a3000",
+                        "on-tertiary-container": "#432100",
+                        "on-secondary-container": "#725f00",
+                        "on-background": "#e2e2e2",
+                        "outline-variant": "#584238",
+                        "primary": "#ffb693",
+                        "primary-fixed": "#ffdbcc",
+                        "on-primary-fixed": "#351000",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "outline": "#a78b7e",
+                        "on-surface": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "on-primary": "#562000",
+                        "on-secondary": "#3a3000",
+                        "surface-container-highest": "#353535",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#ffb693",
+                        "inverse-primary": "#a04100",
+                        "on-secondary-fixed-variant": "#544600",
+                        "surface-variant": "#353535",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-surface-variant": "#e0c0b2",
+                        "secondary-fixed-dim": "#e9c400",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-container": "#ea6b1e",
+                        "tertiary": "#ffb77d",
+                        "tertiary-container": "#da7700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "container-margin-desktop": "80px",
+                        "gutter": "16px",
+                        "container-margin-mobile": "20px",
+                        "stack-md": "16px",
+                        "section-gap": "64px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "button-text": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            border-right: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .lantern-glow {
+            box-shadow: 0px 10px 40px rgba(204, 85, 0, 0.3);
+        }
+        .gold-glow {
+            box-shadow: 0px 10px 40px rgba(255, 215, 0, 0.15);
+        }
+        .marker-pulse {
+            animation: marker-pulse 2s infinite ease-in-out;
+        }
+        @keyframes marker-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-black text-on-surface min-h-screen selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-surface-container/80 backdrop-blur-xl dark:bg-surface-container-high/80 border-b border-white/10 shadow-[0px_10px_40px_rgba(255,215,0,0.05)]">
+<div class="flex items-center justify-between px-container-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary" data-icon="local_fire_department">local_fire_department</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold tracking-tighter text-primary bg-gradient-to-tr from-primary to-secondary-fixed bg-clip-text text-transparent">JATRE</h1>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 hover:bg-white/5 transition-all duration-300 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 hover:bg-white/5 transition-all duration-300 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Map Canvas -->
+<main class="relative h-screen w-full overflow-hidden bg-background">
+<!-- Visual Map Background -->
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover opacity-60 grayscale brightness-50" data-alt="A stylized aerial dark theme digital illustration of a festival ground at night. The landscape features deep blacks and shadowy dark grays with neon glowing pathways in amber and burnt orange. Large traditional structures and stages are outlined in golden light. Cinematic atmospheric fog and soft festival lighting create a high-fidelity luxurious digital art aesthetic for a mobile application background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqmvnx-aPC7gj4R_UuvoJlstchFAA2DIBrz1KK7e1yvD-o47-UvAwQDU8wcifNZ3ttW0HvpKqkohQ-DuIaf50g7JXLEz0fi5lpHDpXEn7HQ7uFoRMs9gqep-4D-UTB46QM3QWtIBUOvwzSM91DJR2PSOnuXmGYVzuqhc-kJNNAHaUeWs9Op6EoNFoHGgrFerd4lpEgE13Twb1FoNAzZd0-7TuZeScnUgo5t4HD0yNxlhJCsibQsDgWVpJttDF6qbUXZDnOpe3e9AvS"/>
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80"></div>
+</div>
+<!-- Interactive Map Markers -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- Stage Marker -->
+<div class="absolute top-[25%] left-[45%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-tertiary-container flex items-center justify-center text-on-primary-container lantern-glow marker-pulse">
+<span class="material-symbols-outlined" data-icon="theater_comedy">theater_comedy</span>
+</div>
+<div class="mt-2 glass-card px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-caps text-label-caps text-white">Main Stage</span>
+</div>
+</div>
+</div>
+<!-- Food Marker -->
+<div class="absolute top-[55%] left-[20%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-primary/30 flex items-center justify-center text-primary gold-glow">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div class="mt-2 glass-card px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-caps text-label-caps text-white">Food Court</span>
+</div>
+</div>
+</div>
+<!-- Medical Marker -->
+<div class="absolute top-[40%] right-[25%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-error-container border border-error/50 flex items-center justify-center text-white shadow-[0px_0px_20px_rgba(255,180,171,0.3)]">
+<span class="material-symbols-outlined" data-icon="medical_services" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div class="mt-2 glass-card px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-caps text-label-caps text-white">Medical Point</span>
+</div>
+</div>
+</div>
+<!-- Parking Marker -->
+<div class="absolute bottom-[35%] left-[40%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant border border-white/10">
+<span class="material-symbols-outlined" data-icon="local_parking">local_parking</span>
+</div>
+<div class="mt-2 glass-card px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-caps text-label-caps text-white">South Parking</span>
+</div>
+</div>
+</div>
+<!-- Lost & Found -->
+<div class="absolute top-[15%] right-[40%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant border border-white/10">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+</div>
+<div class="mt-2 glass-card px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-caps text-label-caps text-white">Info Desk</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Glass Overlay (Bottom Panel) -->
+<section class="absolute bottom-28 left-4 right-4 z-30 md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-xl">
+<div class="glass-card rounded-3xl p-stack-md gold-glow flex flex-col gap-stack-md border border-white/10">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">Festival Hub</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">42 Active Landmarks nearby</p>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary-fixed flex items-center justify-center text-[10px] text-on-primary-fixed font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-secondary-fixed flex items-center justify-center text-[10px] text-on-secondary-fixed font-bold">AS</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center text-[10px] text-white font-bold">+5</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-stack-sm">
+<button class="flex flex-col items-center justify-center gap-1 bg-gradient-to-tr from-primary-container to-tertiary-container text-on-primary-container py-3 rounded-2xl lantern-glow active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="near_me">near_me</span>
+<span class="font-label-caps text-label-caps">Navigate</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 bg-white/5 border border-white/10 text-on-surface py-3 rounded-2xl hover:bg-white/10 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px] text-secondary-container" data-icon="emergency">emergency</span>
+<span class="font-label-caps text-label-caps">Help</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 bg-white/5 border border-white/10 text-on-surface py-3 rounded-2xl hover:bg-white/10 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px] text-error" data-icon="report">report</span>
+<span class="font-label-caps text-label-caps">Report</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Category Filter Chips -->
+<div class="absolute top-20 left-0 right-0 z-30 px-container-margin-mobile flex gap-stack-sm overflow-x-auto no-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full glass-card border border-primary/30 text-primary font-label-caps text-label-caps">All Areas</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full glass-card border border-white/5 text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="music_note">music_note</span> Music
+            </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full glass-card border border-white/5 text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="local_mall">local_mall</span> Bazaar
+            </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full glass-card border border-white/5 text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="wc">wc</span> Toilets
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-md z-50 flex justify-around items-center py-2 px-4 bg-surface-container-lowest/80 backdrop-blur-2xl rounded-full border border-white/10 shadow-[0px_10px_40px_rgba(255,215,0,0.15)] glassmorphic-dock">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-b from-primary-container/40 to-transparent text-primary rounded-full p-2 ring-1 ring-primary/30 animate-pulse scale-105" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-label-caps">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-caps text-label-caps">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-caps text-label-caps">Stories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<!-- Contextual FAB (Near Me) -->
+<button class="fixed bottom-32 right-6 z-40 w-14 h-14 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shadow-[0px_10px_40px_rgba(255,225,109,0.4)] lantern-glow active:scale-95 transition-transform md:hidden">
+<span class="material-symbols-outlined" data-icon="my_location" data-weight="fill" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</body></html>

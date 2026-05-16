@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.1);
+    }
+    .lantern-glow-orange {
+      background: radial-gradient(circle, rgba(204, 85, 0, 0.4) 0%, rgba(204, 85, 0, 0) 70%);
+    }
+    .lantern-glow-gold {
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0) 70%);
+    }
+    .sos-button-glow {
+      box-shadow: 0px 0px 60px rgba(234, 107, 30, 0.6), 0px 0px 20px rgba(255, 215, 0, 0.4);
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#2a2a2a",
+            "background": "#131313",
+            "error-container": "#93000a",
+            "surface-container": "#1f1f1f",
+            "tertiary-fixed": "#ffdcc3",
+            "surface-tint": "#ffb693",
+            "secondary-container": "#ffdb3c",
+            "surface": "#131313",
+            "surface-bright": "#393939",
+            "inverse-on-surface": "#303030",
+            "on-primary-container": "#4b1b00",
+            "inverse-surface": "#e2e2e2",
+            "secondary": "#fff9ef",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-secondary-fixed": "#221b00",
+            "secondary-fixed": "#ffe16d",
+            "on-tertiary": "#4d2600",
+            "surface-container-low": "#1b1b1b",
+            "on-primary-fixed-variant": "#7a3000",
+            "on-tertiary-container": "#432100",
+            "on-secondary-container": "#725f00",
+            "on-background": "#e2e2e2",
+            "outline-variant": "#584238",
+            "primary": "#ffb693",
+            "primary-fixed": "#ffdbcc",
+            "on-primary-fixed": "#351000",
+            "tertiary-fixed-dim": "#ffb77d",
+            "outline": "#a78b7e",
+            "on-surface": "#e2e2e2",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#131313",
+            "error": "#ffb4ab",
+            "on-primary": "#562000",
+            "on-secondary": "#3a3000",
+            "surface-container-highest": "#353535",
+            "on-error": "#690005",
+            "primary-fixed-dim": "#ffb693",
+            "inverse-primary": "#a04100",
+            "on-secondary-fixed-variant": "#544600",
+            "surface-variant": "#353535",
+            "on-tertiary-fixed": "#2f1500",
+            "on-surface-variant": "#e0c0b2",
+            "secondary-fixed-dim": "#e9c400",
+            "surface-container-lowest": "#0e0e0e",
+            "primary-container": "#ea6b1e",
+            "tertiary": "#ffb77d",
+            "tertiary-container": "#da7700"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-sm": "8px",
+            "stack-lg": "32px",
+            "unit": "8px",
+            "container-margin-desktop": "80px",
+            "gutter": "16px",
+            "container-margin-mobile": "20px",
+            "stack-md": "16px",
+            "section-gap": "64px"
+          },
+          "fontFamily": {
+            "label-caps": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "button-text": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "body-md": ["Inter"],
+            "display-lg": ["Playfair Display"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+            "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-surface-container/80 backdrop-blur-xl border-b border-white/10 shadow-[0px_10px_40px_rgba(255,215,0,0.05)]">
+<div class="flex items-center justify-between px-container-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h1 class="font-display-lg-mobile text-[24px] font-bold tracking-tighter text-primary bg-gradient-to-tr from-primary to-secondary-fixed bg-clip-text text-transparent">JATRE</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-white/5 transition-all duration-300 active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin-mobile max-w-7xl mx-auto">
+<!-- Hero Section with Cinematic Lantern Glow -->
+<div class="relative mb-stack-lg text-center overflow-hidden py-8">
+<div class="absolute inset-0 lantern-glow-orange opacity-40 -z-10 translate-y-[-20%]"></div>
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mb-2">Safety Dashboard</h2>
+<p class="font-body-md text-on-surface-variant max-w-xs mx-auto">Real-time protection for your journey through the Jatre festival.</p>
+</div>
+<!-- Centerpiece SOS Button -->
+<section class="flex flex-col items-center justify-center mb-section-gap relative">
+<div class="absolute lantern-glow-gold w-96 h-96 -z-10 rounded-full opacity-50"></div>
+<div class="relative group cursor-pointer active:scale-95 transition-transform duration-200">
+<!-- Pulse Rings -->
+<div class="absolute inset-0 rounded-full bg-primary/20 animate-ping"></div>
+<button class="relative w-48 h-48 rounded-full bg-gradient-to-tr from-primary-container to-primary sos-button-glow flex flex-col items-center justify-center gap-2 z-10 border-4 border-white/20">
+<span class="material-symbols-outlined text-5xl text-on-primary-container" style="font-variation-settings: 'FILL' 1;">sos</span>
+<span class="font-label-caps text-on-primary-container uppercase tracking-widest">Hold to Signal</span>
+</button>
+</div>
+<div class="mt-stack-lg text-center">
+<span class="font-label-caps text-primary flex items-center justify-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          Emergency Services Live
+        </span>
+</div>
+</section>
+<!-- Emergency Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- First Aid Card -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col gap-stack-sm hover:border-primary/50 transition-colors duration-300 cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h3 class="font-button-text text-on-surface">First Aid</h3>
+<p class="font-body-md text-sm text-on-surface-variant">Immediate medical assistance &amp; nearby infirmary.</p>
+</div>
+<div class="mt-auto pt-stack-sm flex justify-between items-center border-t border-white/5">
+<span class="text-xs font-label-caps text-on-surface-variant">Response: &lt; 5m</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+<!-- Police Card -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col gap-stack-sm hover:border-primary/50 transition-colors duration-300 cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_police</span>
+</div>
+<div>
+<h3 class="font-button-text text-on-surface">Police Support</h3>
+<p class="font-body-md text-sm text-on-surface-variant">Contact on-ground security and local precinct.</p>
+</div>
+<div class="mt-auto pt-stack-sm flex justify-between items-center border-t border-white/5">
+<span class="text-xs font-label-caps text-on-surface-variant">Active Patrol</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+<!-- Security Card -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col gap-stack-sm hover:border-primary/50 transition-colors duration-300 cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<div>
+<h3 class="font-button-text text-on-surface">Private Security</h3>
+<p class="font-body-md text-sm text-on-surface-variant">Personal escort or venue security coordination.</p>
+</div>
+<div class="mt-auto pt-stack-sm flex justify-between items-center border-t border-white/5">
+<span class="text-xs font-label-caps text-on-surface-variant">Premium Safety</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Live Map Segment -->
+<section class="mt-section-gap">
+<div class="glass-card rounded-2xl overflow-hidden">
+<div class="relative h-64 w-full">
+<img alt="Festival Site Map" class="w-full h-full object-cover grayscale opacity-60" data-alt="A dark, cinematic high-angle map view of a traditional Karnataka village festival ground at night. Glowing golden lanterns and orange fire pits dot the landscape, creating a luminous grid against the deep black earth. Small icons represent safety hubs, medical stations, and emergency exits, all rendered in a high-fidelity glassmorphic UI style with vibrant orange accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp3yPXZMA1RsXwcpYJD_cMSTdtxMogGYXclzR0heB2Nt5y7yOiih41I5bQx9PY9-iO2Oy85ZgvMGyaKFD1U778DIRik_Ppe8ARl4X_nbvQA93eKerryp86V6HYoV_BoXR3OEIsjpjv_0y-g21IusytTYd7_ayyLlP4sn2Ift6n5cEK9R2x9ScCuBL2OM8XXCMZgrErNjIiQGoQl_IPOHQ-qPTgcpwX1-oy6edHPCyT7rNnUz3vfUplZ77E_-A_qq4dAmncV4FvC0S4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4">
+<div class="bg-surface-container/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-2 border border-white/10">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-[10px] text-on-surface uppercase">Tracking Enabled</span>
+</div>
+</div>
+<!-- Mock Map Markers -->
+<div class="absolute top-1/2 left-1/3">
+<div class="relative">
+<div class="absolute inset-0 bg-primary/40 animate-ping rounded-full w-4 h-4"></div>
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">person_pin_circle</span>
+</div>
+</div>
+</div>
+<div class="p-stack-md flex items-center justify-between">
+<div>
+<h4 class="font-button-text text-on-surface">Main Fairgrounds</h4>
+<p class="font-body-md text-xs text-on-surface-variant">Crowd Density: Moderate</p>
+</div>
+<button class="bg-primary-container text-on-primary-container font-button-text px-4 py-2 rounded-full active:scale-95 transition-transform">
+            View Safe Zones
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-md z-50 flex justify-around items-center py-2 px-4 bg-surface-container-lowest/80 backdrop-blur-2xl rounded-full border border-white/10 shadow-[0px_10px_40px_rgba(255,215,0,0.15)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-[10px]">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-b from-primary-container/40 to-transparent text-primary rounded-full p-2 ring-1 ring-primary/30 animate-pulse scale-105" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-label-caps text-[10px]">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-caps text-[10px]">Stories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

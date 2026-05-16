@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "background": "#131313",
+                        "error-container": "#93000a",
+                        "surface-container": "#1f1f1f",
+                        "tertiary-fixed": "#ffdcc3",
+                        "surface-tint": "#ffb693",
+                        "secondary-container": "#ffdb3c",
+                        "surface": "#131313",
+                        "surface-bright": "#393939",
+                        "inverse-on-surface": "#303030",
+                        "on-primary-container": "#4b1b00",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary": "#fff9ef",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "on-secondary-fixed": "#221b00",
+                        "secondary-fixed": "#ffe16d",
+                        "on-tertiary": "#4d2600",
+                        "surface-container-low": "#1b1b1b",
+                        "on-primary-fixed-variant": "#7a3000",
+                        "on-tertiary-container": "#432100",
+                        "on-secondary-container": "#725f00",
+                        "on-background": "#e2e2e2",
+                        "outline-variant": "#584238",
+                        "primary": "#ffb693",
+                        "primary-fixed": "#ffdbcc",
+                        "on-primary-fixed": "#351000",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "outline": "#a78b7e",
+                        "on-surface": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "on-primary": "#562000",
+                        "on-secondary": "#3a3000",
+                        "surface-container-highest": "#353535",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#ffb693",
+                        "inverse-primary": "#a04100",
+                        "on-secondary-fixed-variant": "#544600",
+                        "surface-variant": "#353535",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-surface-variant": "#e0c0b2",
+                        "secondary-fixed-dim": "#e9c400",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-container": "#ea6b1e",
+                        "tertiary": "#ffb77d",
+                        "tertiary-container": "#da7700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "container-margin-desktop": "80px",
+                        "gutter": "16px",
+                        "container-margin-mobile": "20px",
+                        "stack-md": "16px",
+                        "section-gap": "64px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "button-text": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-glow {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .lantern-glow {
+            box-shadow: 0px 0px 60px 10px rgba(234, 107, 30, 0.3);
+        }
+        .gold-pulse {
+            box-shadow: 0px 0px 40px 5px rgba(255, 215, 0, 0.15);
+        }
+        .inner-light {
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-black text-on-surface min-h-screen flex flex-overflow-hidden items-center justify-center relative font-body-md overflow-hidden">
+<!-- Background Layer with Cinematic Cinematic Lighting -->
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 scale-110 blur-xl grayscale-[20%]" data-alt="A cinematic night-time scene of a traditional Karnataka village fair street, heavily blurred to create depth. The atmosphere is thick with a dark, moody ambiance, punctuated by the warm, glowing orange light of distant festival lanterns hanging from wooden structures. Deep shadows and rich burnt orange highlights create a cultural futurism aesthetic, evoking a sense of mysterious luxury and heritage engagement." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCN_UDkBA_A7yIhvbSOPUAMFluFjo5xj5ssniFvaS64tyLLGIUHV8akons17M0RGJicN4TDRO3ABrNGM2Pb5bF1PY_I8nLbTdolMjXOciMgDiQnhGUkh0OQBFJ5GQjgYi_p28mimZATimGI2g6acEHgMlsbACNDMVHSI3jJVX2PFQjZI2MxNnsQQfSxd4wn6SlWbDaJtBYdmEbIumUBVHIVT13nnua2rc1uUl3xoo-ke5EpLj2psaKZxEFzjcgXo8WyFt1DQ46E-yJh')">
+</div>
+<!-- Gradient Overlays for "Night-Fair" Depth -->
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-black/80"></div>
+<!-- Decorative Radial "Lanterns" -->
+<div class="absolute top-[20%] left-[15%] w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[30%] right-[10%] w-[500px] h-[500px] bg-tertiary-container/5 rounded-full blur-[150px]"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex flex-col items-center justify-between h-screen w-full max-w-7xl px-container-margin-mobile py-16 md:py-24">
+<!-- Header Section (TopAppBar Influence) -->
+<header class="flex flex-col items-center gap-2">
+<span class="font-label-caps text-label-caps text-primary/80 uppercase tracking-[0.3em]">Welcome to</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-tr from-primary to-secondary-fixed">
+                JATRE
+            </h1>
+</header>
+<!-- Center Identity: The Gold Circular Flame -->
+<div class="relative flex flex-col items-center gap-stack-lg group">
+<!-- Pulsing Halo Effect -->
+<div class="absolute inset-0 scale-150 bg-secondary-container/5 rounded-full blur-[80px] animate-pulse"></div>
+<!-- Logo Container -->
+<div class="relative w-48 h-48 md:w-64 md:h-64 rounded-full gold-pulse flex items-center justify-center glass-glow inner-light overflow-hidden">
+<img alt="Jatre Namma Pride Gold Flame Logo" class="w-4/5 h-4/5 object-contain drop-shadow-[0_0_20px_rgba(255,215,0,0.4)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJjZUwJopceE6gzj2NXNUXLS_ZwxajffT011qehU73VFipWwpzdW982mJQQ3ihd9oNK_5yKNrDq3CPoOwLLO2qS1UkPMbSgfj6JLSfD-cX__QvzQPsnC0M6tlfzCQcgcgZ1NiXadxOshfOw4Vx-KK_XPKFZNod7xPhssJqwd5jEjNKPmy5GxJQ0LNl-onIxDLTXQx1ruX4bM-ZQ323Vbwk6gbF9k_SNRgSqnBpelupDjOHRR1R6r1-m012S82Zgwv01hYRLLeDcnp-"/>
+</div>
+<!-- Descriptive Text -->
+<div class="text-center max-w-xs md:max-w-md mt-stack-md">
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mb-2">Namma Pride</h2>
+<p class="font-body-md text-body-md text-on-surface-variant/80">
+                    Step into the rhythmic heart of Karnataka’s heritage. A futuristic tribute to our timeless traditions.
+                </p>
+</div>
+</div>
+<!-- Call to Action Section (FAB Style Floating Button) -->
+<div class="flex flex-col items-center gap-6 w-full max-w-sm">
+<button class="w-full py-4 px-8 rounded-full bg-gradient-to-r from-primary-container to-tertiary-container text-on-primary-container font-button-text text-button-text flex items-center justify-center gap-3 transition-transform duration-300 active:scale-95 lantern-glow shadow-[0_0_30px_rgba(234,107,30,0.5)]">
+                Enter the Celebration
+                <span class="material-symbols-outlined text-[20px]">arrow_forward_ios</span>
+</button>
+<div class="flex items-center gap-4 text-on-surface-variant/40">
+<span class="h-[1px] w-8 bg-current"></span>
+<span class="font-label-caps text-[10px] uppercase">Est. 2024</span>
+<span class="h-[1px] w-8 bg-current"></span>
+</div>
+</div>
+</main>
+<!-- Bottom Decorative Lantern Element -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full h-32 bg-gradient-to-t from-primary/10 to-transparent blur-3xl pointer-events-none"></div>
+</body></html>

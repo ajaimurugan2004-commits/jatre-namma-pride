@@ -1,0 +1,213 @@
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container-high": "#2a2a2a",
+                  "background": "#131313",
+                  "error-container": "#93000a",
+                  "surface-container": "#1f1f1f",
+                  "tertiary-fixed": "#ffdcc3",
+                  "surface-tint": "#ffb693",
+                  "secondary-container": "#ffdb3c",
+                  "surface": "#131313",
+                  "surface-bright": "#393939",
+                  "inverse-on-surface": "#303030",
+                  "on-primary-container": "#4b1b00",
+                  "inverse-surface": "#e2e2e2",
+                  "secondary": "#fff9ef",
+                  "on-tertiary-fixed-variant": "#6e3900",
+                  "on-secondary-fixed": "#221b00",
+                  "secondary-fixed": "#ffe16d",
+                  "on-tertiary": "#4d2600",
+                  "surface-container-low": "#1b1b1b",
+                  "on-primary-fixed-variant": "#7a3000",
+                  "on-tertiary-container": "#432100",
+                  "on-secondary-container": "#725f00",
+                  "on-background": "#e2e2e2",
+                  "outline-variant": "#584238",
+                  "primary": "#ffb693",
+                  "primary-fixed": "#ffdbcc",
+                  "on-primary-fixed": "#351000",
+                  "tertiary-fixed-dim": "#ffb77d",
+                  "outline": "#a78b7e",
+                  "on-surface": "#e2e2e2",
+                  "on-error-container": "#ffdad6",
+                  "surface-dim": "#131313",
+                  "error": "#ffb4ab",
+                  "on-primary": "#562000",
+                  "on-secondary": "#3a3000",
+                  "surface-container-highest": "#353535",
+                  "on-error": "#690005",
+                  "primary-fixed-dim": "#ffb693",
+                  "inverse-primary": "#a04100",
+                  "on-secondary-fixed-variant": "#544600",
+                  "surface-variant": "#353535",
+                  "on-tertiary-fixed": "#2f1500",
+                  "on-surface-variant": "#e0c0b2",
+                  "secondary-fixed-dim": "#e9c400",
+                  "surface-container-lowest": "#0e0e0e",
+                  "primary-container": "#ea6b1e",
+                  "tertiary": "#ffb77d",
+                  "tertiary-container": "#da7700"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "stack-sm": "8px",
+                  "stack-lg": "32px",
+                  "unit": "8px",
+                  "container-margin-desktop": "80px",
+                  "gutter": "16px",
+                  "container-margin-mobile": "20px",
+                  "stack-md": "16px",
+                  "section-gap": "64px"
+          },
+          "fontFamily": {
+                  "label-caps": ["Inter"],
+                  "display-lg-mobile": ["Playfair Display"],
+                  "button-text": ["Inter"],
+                  "headline-md": ["Playfair Display"],
+                  "body-md": ["Inter"],
+                  "display-lg": ["Playfair Display"],
+                  "body-lg": ["Inter"]
+          },
+          "fontSize": {
+                  "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                  "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      border-right: 1px solid rgba(255, 215, 0, 0.1);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    }
+    .lantern-glow {
+      background: radial-gradient(circle, rgba(234, 107, 30, 0.15) 0%, rgba(19, 19, 19, 0) 70%);
+    }
+    .primary-gradient {
+      background: linear-gradient(45deg, #ea6b1e, #ffb693);
+    }
+    .gold-glow {
+      box-shadow: 0px 10px 40px rgba(255, 215, 0, 0.15);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary/30">
+<!-- Cinematic Background Lanterns -->
+<div class="fixed top-[-10%] right-[-10%] w-[500px] h-[500px] lantern-glow pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] lantern-glow pointer-events-none opacity-60"></div>
+<!-- Top Bar -->
+<header class="bg-surface-container/80 backdrop-blur-xl dark:bg-surface-container-high/80 docked full-width top-0 z-50 border-b border-white/10 shadow-[0px_10px_40px_rgba(255,215,0,0.05)]">
+<div class="flex items-center justify-between px-container-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="local_fire_department">local_fire_department</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold tracking-tighter text-primary bg-gradient-to-tr from-primary to-secondary-fixed bg-clip-text text-transparent">JATRE</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-white/5 transition-all duration-300 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-margin-mobile py-section-gap relative z-10">
+<!-- Progress Indicator -->
+<div class="flex gap-2 mb-stack-lg">
+<div class="w-8 h-1 rounded-full bg-surface-container-highest"></div>
+<div class="w-12 h-1 rounded-full primary-gradient shadow-lg"></div>
+<div class="w-8 h-1 rounded-full bg-surface-container-highest"></div>
+</div>
+<!-- Onboarding Content -->
+<div class="text-center max-w-lg mb-stack-lg">
+<h2 class="font-headline-md text-headline-md-mobile mb-stack-sm text-on-surface">Live Event Updates</h2>
+<p class="font-body-md text-on-surface-variant px-4">Stay rhythmically connected. Get real-time alerts for temple processions, folk performances, and golden hour ceremonies.</p>
+</div>
+<!-- Mock Notification Feed (Bento/Glass Card Pattern) -->
+<div class="w-full max-w-sm flex flex-col gap-stack-md">
+<!-- Notification 1 -->
+<div class="glass-card rounded-xl p-stack-md flex gap-stack-md items-start gold-glow relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-30 group-hover:opacity-100 transition-opacity">
+<span class="text-[10px] font-label-caps text-secondary-fixed">LIVE</span>
+</div>
+<div class="w-12 h-12 rounded-lg primary-gradient flex items-center justify-center shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="celebration" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+<div>
+<h4 class="font-button-text text-primary mb-1">Procession Started</h4>
+<p class="text-[14px] leading-relaxed text-on-surface-variant">The Maha Mangala Arati has begun at the Main Temple. Head to the East Gate for the best view.</p>
+<span class="text-[11px] font-label-caps text-on-surface-variant/40 mt-2 block">2 MINS AGO</span>
+</div>
+</div>
+<!-- Notification 2 -->
+<div class="glass-card rounded-xl p-stack-md flex gap-stack-md items-start opacity-80 scale-95 origin-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="map">map</span>
+</div>
+<div>
+<h4 class="font-button-text text-on-surface mb-1">New Performance Location</h4>
+<p class="text-[14px] leading-relaxed text-on-surface-variant">Yakshagana troupe is now performing at the Heritage Courtyard.</p>
+<span class="text-[11px] font-label-caps text-on-surface-variant/40 mt-2 block">15 MINS AGO</span>
+</div>
+</div>
+<!-- Notification 3 -->
+<div class="glass-card rounded-xl p-stack-md flex gap-stack-md items-start opacity-60 scale-90 origin-center blur-[1px]">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-tertiary" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<div>
+<h4 class="font-button-text text-on-surface mb-1">Entry Pass Validated</h4>
+<p class="text-[14px] leading-relaxed text-on-surface-variant">Your premium access to the Golden Pavilion is now active.</p>
+<span class="text-[11px] font-label-caps text-on-surface-variant/40 mt-2 block">1 HOUR AGO</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation Actions -->
+<footer class="fixed bottom-0 left-0 right-0 p-container-margin-mobile z-50 flex flex-col gap-stack-md bg-gradient-to-t from-background via-background/90 to-transparent pt-12">
+<div class="max-w-md mx-auto w-full flex flex-col gap-stack-md">
+<button class="w-full h-14 rounded-full primary-gradient font-button-text text-on-primary-container shadow-[0px_10px_30px_rgba(234,107,30,0.3)] active:scale-95 transition-transform flex items-center justify-center gap-2">
+        Next
+        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full h-14 rounded-full border border-white/20 font-button-text text-on-surface-variant hover:bg-white/5 transition-all active:scale-95">
+        Skip
+      </button>
+</div>
+</footer>
+<!-- Background Imagery (Decorative) -->
+<div class="fixed inset-0 z-0 opacity-10 pointer-events-none">
+<img class="w-full h-full object-cover grayscale" data-alt="A cinematic, low-angle shot of a vibrant Indian festival at night, with blurred lanterns glowing in burnt orange and gold. The atmosphere is filled with a sense of cultural futurism, featuring soft bokeh lights and deep shadows. The architectural details of a traditional temple are silhouetted against a dark, starry sky. The overall lighting is warm and immersive, creating a high-fidelity glassmorphic backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPL3hAD2wfJ6BdP4c3LABCdmDi34XXnPvsTzRblZgRdcEqQlPvbC_jG9GQxZmnl9WKnTNh7uYW6w9Y4nMhQbohHfUTPdfHNtcujsIjjjYD6-qa6vbGsTzAuO1vmYsluI0JW-xcDwGWJ70USIXgqrgAkYFPhmAcMmJCuf6jnZvLiks1ku4g5LJTaP582BdnkXDArZhP9rxpweZGYJvriCT57ioqwrn2stgYqxc_FcN0NQwKBFGeKS5Gko3KQg-VkpDeuioN9Sr90nQs"/>
+</div>
+</body></html>

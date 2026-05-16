@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JATRE | Cultural Stories Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#2a2a2a",
+                    "background": "#131313",
+                    "error-container": "#93000a",
+                    "surface-container": "#1f1f1f",
+                    "tertiary-fixed": "#ffdcc3",
+                    "surface-tint": "#ffb693",
+                    "secondary-container": "#ffdb3c",
+                    "surface": "#131313",
+                    "surface-bright": "#393939",
+                    "inverse-on-surface": "#303030",
+                    "on-primary-container": "#4b1b00",
+                    "inverse-surface": "#e2e2e2",
+                    "secondary": "#fff9ef",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "on-secondary-fixed": "#221b00",
+                    "secondary-fixed": "#ffe16d",
+                    "on-tertiary": "#4d2600",
+                    "surface-container-low": "#1b1b1b",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "on-tertiary-container": "#432100",
+                    "on-secondary-container": "#725f00",
+                    "on-background": "#e2e2e2",
+                    "outline-variant": "#584238",
+                    "primary": "#ffb693",
+                    "primary-fixed": "#ffdbcc",
+                    "on-primary-fixed": "#351000",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "outline": "#a78b7e",
+                    "on-surface": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "surface-dim": "#131313",
+                    "error": "#ffb4ab",
+                    "on-primary": "#562000",
+                    "on-secondary": "#3a3000",
+                    "surface-container-highest": "#353535",
+                    "on-error": "#690005",
+                    "primary-fixed-dim": "#ffb693",
+                    "inverse-primary": "#a04100",
+                    "on-secondary-fixed-variant": "#544600",
+                    "surface-variant": "#353535",
+                    "on-tertiary-fixed": "#2f1500",
+                    "on-surface-variant": "#e0c0b2",
+                    "secondary-fixed-dim": "#e9c400",
+                    "surface-container-lowest": "#0e0e0e",
+                    "primary-container": "#ea6b1e",
+                    "tertiary": "#ffb77d",
+                    "tertiary-container": "#da7700"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "unit": "8px",
+                    "container-margin-desktop": "80px",
+                    "gutter": "16px",
+                    "container-margin-mobile": "20px",
+                    "stack-md": "16px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "button-text": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.1);
+        }
+        .lantern-glow {
+            background: radial-gradient(circle, rgba(204, 85, 0, 0.15) 0%, rgba(204, 85, 0, 0) 70%);
+        }
+        .primary-gradient {
+            background: linear-gradient(45deg, #ea6b1e, #ffb693);
+        }
+        .gold-glow {
+            box-shadow: 0px 10px 40px rgba(255, 215, 0, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-surface-container/80 backdrop-blur-xl dark:bg-surface-container-high/80 border-b border-white/10 shadow-[0px_10px_40px_rgba(255,215,0,0.05)]">
+<div class="flex items-center justify-between px-container-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="local_fire_department">local_fire_department</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold tracking-tighter text-primary bg-gradient-to-tr from-primary to-secondary-fixed bg-clip-text text-transparent">JATRE</h1>
+</div>
+<button class="p-2 rounded-full hover:bg-white/5 transition-all duration-300 active:scale-95 opacity-80 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin-mobile max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="relative mb-section-gap overflow-hidden rounded-3xl p-8 md:p-12">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40" data-alt="A cinematic night scene of a traditional Indian village festival with glowing orange lanterns suspended in the air. The atmosphere is mystical and vibrant, with deep shadows and warm burnt orange light illuminating ancient stone architecture. The visual style is high-end cultural futurism with a cinematic shallow depth of field and soft glowing embers floating in the dark air." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNToLp4nRXjIQYhayoKpDAxyFTmf50xWX7DyqAOVR-vtgT8-JszLsd4Dtuvp3q5-YZ_ETLlAFFpdkc3E6oxvokoGr4xw2YhdLRePE9Gp6g0wqC1q4SaWrTlJ2uqDMS-0qd3mgxugQHpNrl5h7PHMoCTN4Eb1IE2tEsfzQk-EuiLsbGqj9JW4Y6CMxlNqzSneIn9nTfA5WP9b1YFSzePqEIvfREpJc0mVnt5F_Kcf1WuCXS_NyfBHAqEc0VuyjJStAPtqOcWrlfDpTX"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 mb-6">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-primary uppercase">Trending Legend</span>
+</div>
+<h2 class="font-display-lg text-display-lg mb-4 leading-tight">The Guardian of Kudremukh</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 opacity-90">Experience the ancient rhythmic echoes of the Western Ghats. A story of bravery, spirits, and the golden mist that protects the peaks.</p>
+<div class="flex flex-wrap gap-4">
+<button class="primary-gradient gold-glow px-8 py-3 rounded-full font-button-text text-button-text text-white hover:scale-105 transition-transform">Listen Story</button>
+<button class="bg-transparent border border-secondary-fixed px-8 py-3 rounded-full font-button-text text-button-text text-secondary-fixed hover:bg-secondary-fixed/10 transition-colors">Read More</button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Stories -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Featured Card -->
+<div class="md:col-span-8 group">
+<div class="glass-card h-[400px] rounded-3xl overflow-hidden relative p-8 flex flex-col justify-end">
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700" data-alt="A detailed macro shot of a traditional Yakshagana dancer's face with intricate orange and white paint. The lighting is dramatic and nocturnal, emphasizing the textures of the paint and the ornate golden headgear. Warm ambient glow from nearby oil lamps creates a shimmering effect on the character's features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd_q0QAEUNcmHJ6afHT54XYVhu2VgjAhameC9aOJ_AZrBN85xSAvuWFuWbUwvXN1yA9JcAAcpwuzaf9SFM3pLCK8ZavHh8awNToQsBI7mbWtEcMe7KP35I2CA_KdEPNgkA64IDJsICoXomj4tIHDL65T8x6Npd5d6PPX2p76LdQqvcLyIZ52eceaKwXQ4vxj5UaS0MrMnYsLbnpoSV2NGNNg9goRgx6VEqBl6UymUanLH60y_Hb6PBo-hx84mrb9EScLw_tnSo-EU7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="relative z-10">
+<span class="font-label-caps text-label-caps text-primary bg-primary/10 px-2 py-1 rounded mb-4 inline-block">PERFORMING ARTS</span>
+<h3 class="font-headline-md text-headline-md mb-2">Dance of the Spirits</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">The rhythmic pounding of the Chande drums calls forth the spirits of the ancestors in this immersive audio journey.</p>
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 rounded-full primary-gradient flex items-center justify-center text-white gold-glow">
+<span class="material-symbols-outlined" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 font-button-text text-button-text">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                                Save Offline
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Small Secondary Card -->
+<div class="md:col-span-4 group">
+<div class="glass-card h-[400px] rounded-3xl overflow-hidden relative p-8 flex flex-col">
+<div class="lantern-glow absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl"></div>
+<div class="relative z-10 h-full flex flex-col">
+<img class="w-full h-40 object-cover rounded-2xl mb-6 border border-white/10" data-alt="Ancient architectural details of a Karnataka temple carved in black stone, silhouetted against a deep indigo twilight sky. Flickering golden oil lamps line the stone steps, creating a warm contrast against the cool shadows of the heritage site." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeWw_6-ckUtA9GdaOGD8ONS7dTlQANuOOCoEenArqOU0f9EOKd9ng5kwfV5_WjGD5y_CbpqrLz5mHE9GqAGSNloypB6ITUDO5Pn6_xLLO5unO2iL8Rcgy3FZVL6-ZXKP5O_ZaNmONaCwlqDl-X6HM2KYD7caSMzqIJZ0FgcgsKsrTvVes4d9qOhaFMikjQTgnTbUyEVr68w4sQVdBKaU8WQzprnZ93edubAUQPtjPWMCNhWR3Xa9ZQSc5X_bPuICjN0jcn1e9ii7jV"/>
+<span class="font-label-caps text-label-caps text-secondary-fixed mb-2">MYTHOLOGY</span>
+<h3 class="font-headline-md text-headline-md mb-4">Temple of Echoes</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow opacity-80">Listen to the stone carvings whisper tales of kings and forgotten dynasties.</p>
+<button class="w-full py-3 border border-white/10 rounded-xl font-button-text text-button-text hover:bg-white/5 transition-all">Listen Now</button>
+</div>
+</div>
+</div>
+<!-- Horizontal Cards -->
+<div class="md:col-span-6 group">
+<div class="glass-card rounded-3xl p-6 flex gap-6 items-center border-l-4 border-l-primary">
+<div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A top-down view of vibrant festival spices and powders in deep oranges and gold hues. The texture is rich and tactile, lit by a soft side-light that emphasizes the peaks and valleys of the colorful pigments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxGqTyhYHGBCP56KDw3eg6MLMRX_QKFKzOl13DkF6UmUlcNeAGK57m0xzKQILXY04zHEkTZ66RdETHEN01MVrMXclPGIlZyIhbnn6nZuug0Mq2eXezMeNKj_yeaELYxd0hWuPoJnlyKe8ymMUmO6Bv8v2O6e8ua-MPs62UPThbzG1fLrUqbOd1h6a6uaKTSMe8It_hCIxSBMVTGkmkTYpsMBUBexzNDAXKGCmMnzqpaKPODkrjdDwMtMBWofVTIoGhBjY5F1sgYj3X"/>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-lg mb-1">The Saffron Route</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-3">A sensory exploration of the village markets.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" data-icon="headphones">headphones</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="bookmark">bookmark</span>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-6 group">
+<div class="glass-card rounded-3xl p-6 flex gap-6 items-center border-l-4 border-l-secondary-container">
+<div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A cinematic low-angle shot of a majestic banyan tree at night, its roots illuminated by floating paper lanterns. The deep black background enhances the golden light reflected on the leaves and gnarled wood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCECjB5XWgM04I4E5th2VuV0-bunA0tULXliuOW3AFE6-goL4PisfAiKeZyxFYej_tR3Kj1Aoqdb06TsXiaSrdaswmZOJf-Bp3Q29IOjkJKhRgD8JB3agm2O2wTTIl7fd1uwjpDr7qNMF9-H483hfdQCxF995TNzpNKmuegQqFaQ0A5tSsuqu8T6pK9KRhAplh3WNdv1IYGMXq1D7WOYuMh7YF_j7Vc-f2RYFUP8uiw5hkV8MI67YfOV_q5hSmEUSeCqJp3nNmCZPLI"/>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-lg mb-1">Under the Banyan</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-3">Grandmother's tales of the forest spirits.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" data-icon="headphones">headphones</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="bookmark">bookmark</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-16 h-16 rounded-full primary-gradient text-white flex items-center justify-center gold-glow z-40 animate-bounce transition-all duration-500 hover:scale-110">
+<span class="material-symbols-outlined text-3xl" data-icon="mic_external_on">mic_external_on</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-md z-50 bg-surface-container-lowest/80 backdrop-blur-2xl rounded-full border border-white/10 shadow-[0px_10px_40px_rgba(255,215,0,0.15)] flex justify-around items-center py-2 px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-label-caps">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-caps text-label-caps">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-b from-primary-container/40 to-transparent text-primary rounded-full p-2 ring-1 ring-primary/30 animate-pulse scale-105" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories" data-weight="fill">auto_stories</span>
+<span class="font-label-caps text-label-caps">Stories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 p-2 hover:text-primary transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+</body></html>

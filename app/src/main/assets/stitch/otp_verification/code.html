@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JATRE - OTP Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-right: 1px solid rgba(255, 215, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        .lantern-glow {
+            background: radial-gradient(circle, rgba(204, 85, 0, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+        .otp-input:focus {
+            box-shadow: 0px 0px 15px rgba(255, 219, 60, 0.4);
+            border-bottom-width: 2px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#ffdb3c",
+                    "on-tertiary": "#4d2600",
+                    "on-secondary-fixed": "#221b00",
+                    "secondary-fixed": "#ffe16d",
+                    "primary-container": "#ea6b1e",
+                    "surface-container-low": "#1b1b1b",
+                    "tertiary": "#ffb77d",
+                    "secondary": "#fff9ef",
+                    "surface-variant": "#353535",
+                    "on-tertiary-fixed": "#2f1500",
+                    "on-primary-fixed": "#351000",
+                    "outline": "#a78b7e",
+                    "error-container": "#93000a",
+                    "surface-container-highest": "#353535",
+                    "on-error-container": "#ffdad6",
+                    "background": "#131313",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "on-surface": "#e2e2e2",
+                    "on-primary-container": "#4b1b00",
+                    "primary-fixed-dim": "#ffb693",
+                    "tertiary-fixed": "#ffdcc3",
+                    "surface-tint": "#ffb693",
+                    "surface-container-high": "#2a2a2a",
+                    "error": "#ffb4ab",
+                    "primary-fixed": "#ffdbcc",
+                    "on-secondary-container": "#725f00",
+                    "on-primary": "#562000",
+                    "surface-bright": "#393939",
+                    "on-secondary-fixed-variant": "#544600",
+                    "surface-container": "#1f1f1f",
+                    "surface": "#131313",
+                    "primary": "#ffb693",
+                    "surface-dim": "#131313",
+                    "on-background": "#e2e2e2",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "on-surface-variant": "#e0c0b2",
+                    "inverse-primary": "#a04100",
+                    "surface-container-lowest": "#0e0e0e",
+                    "outline-variant": "#584238",
+                    "tertiary-container": "#da7700",
+                    "on-secondary": "#3a3000",
+                    "secondary-fixed-dim": "#e9c400",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e2e2e2",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "inverse-on-surface": "#303030",
+                    "on-tertiary-container": "#432100"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "container-margin-desktop": "80px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "gutter": "16px",
+                    "unit": "8px",
+                    "section-gap": "64px",
+                    "container-margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "button-text": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative overflow-hidden font-body-md">
+<!-- Background Cinematic Asset -->
+<div class="fixed inset-0 z-0">
+<img alt="Background Festival Street" class="w-full h-full object-cover opacity-30 grayscale blur-sm" data-alt="A cinematic, wide-angle shot of a traditional Indian festival street at night, illuminated by hundreds of soft, glowing orange lanterns hung from wooden structures. The atmosphere is mystical and deep, with dark shadows and a soft golden haze filling the air. People are blurred in the distance, creating a sense of lively cultural activity. The visual style is premium and high-fidelity with a deep color palette of infinite blacks, burnt oranges, and glowing golds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0kJe9QFEJgdudNc_DzktgS6llIHVYGQHcC2Ub6uXkjl3VaYTC8KXICty0rL85zwN683DksGRyTBD6XKGDiJfu5Kl67qg9uizqOwZb_hCEv0HQ0aKuLAQrM4tTMpB-UUSFalgk8wL70mEMKraAd2mjeyX1T_FDEGU1D8ps95hOUjb-aQXqqgLQ3bV8ly_2DPSo7kz3GlX6PC0EXSI2aLnq8g9QOE72m8q6O18Qq_3Jb-Ek3ahksickya0oIBzv9kZC9uqlUDW83BlL"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background"></div>
+<div class="absolute inset-0 bg-black/60"></div>
+</div>
+<!-- Decorative Top Lantern Glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[400px] lantern-glow z-0"></div>
+<!-- Content Wrapper -->
+<div class="relative z-10 flex flex-col min-h-screen px-container-margin-mobile md:px-container-margin-desktop">
+<!-- Header / Logo Area -->
+<header class="flex items-center justify-between h-16 w-full max-w-7xl mx-auto mt-stack-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold tracking-tighter text-primary bg-gradient-to-tr from-primary to-secondary-fixed bg-clip-text text-transparent">JATRE</h1>
+</div>
+<button class="p-2 rounded-full hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-on-surface">close</span>
+</button>
+</header>
+<!-- Main Verification Section -->
+<main class="flex-grow flex flex-col items-center justify-center max-w-md mx-auto w-full">
+<!-- Branding Text -->
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mb-2">Verify your number</h2>
+<p class="font-body-md text-on-surface-variant">We've sent a 4-digit code to your mobile device to ensure your security at the Jatre.</p>
+</div>
+<!-- OTP Input Fields -->
+<div class="glass-card w-full rounded-2xl p-stack-lg flex flex-col items-center gap-stack-lg shadow-[0px_10px_40px_rgba(255,215,0,0.05)]">
+<div class="flex justify-center gap-4 w-full">
+<!-- OTP Digit 1 -->
+<input class="otp-input w-14 h-16 bg-surface-container-highest/30 border-b-2 border-outline-variant text-center text-2xl font-bold text-primary focus:outline-none focus:border-secondary-container transition-all duration-300 rounded-t-lg" maxlength="1" type="text" value="4"/>
+<!-- OTP Digit 2 -->
+<input class="otp-input w-14 h-16 bg-surface-container-highest/30 border-b-2 border-outline-variant text-center text-2xl font-bold text-primary focus:outline-none focus:border-secondary-container transition-all duration-300 rounded-t-lg" maxlength="1" type="text" value="2"/>
+<!-- OTP Digit 3 -->
+<input class="otp-input w-14 h-16 bg-surface-container-highest/30 border-b-2 border-outline-variant text-center text-2xl font-bold text-primary focus:outline-none focus:border-secondary-container transition-all duration-300 rounded-t-lg" maxlength="1" placeholder="·" type="text"/>
+<!-- OTP Digit 4 -->
+<input class="otp-input w-14 h-16 bg-surface-container-highest/30 border-b-2 border-outline-variant text-center text-2xl font-bold text-primary focus:outline-none focus:border-secondary-container transition-all duration-300 rounded-t-lg" maxlength="1" placeholder="·" type="text"/>
+</div>
+<!-- Countdown & Resend -->
+<div class="flex flex-col items-center gap-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60">RESEND CODE IN</p>
+<div class="flex items-center gap-2 text-secondary-fixed">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span class="font-headline-md text-headline-md-mobile tracking-widest">00:45</span>
+</div>
+</div>
+<button class="font-button-text text-button-text text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-transparent hover:border-primary">
+                    Resend OTP
+                </button>
+</div>
+</main>
+<!-- Floating Primary Button -->
+<footer class="pb-section-gap pt-stack-lg flex justify-center">
+<button class="relative group">
+<!-- Button Glow Effect -->
+<div class="absolute -inset-4 bg-primary-container/20 rounded-full blur-2xl group-hover:bg-primary-container/40 transition-all duration-500"></div>
+<!-- Main Button -->
+<div class="relative flex items-center gap-3 px-10 py-4 bg-gradient-to-br from-primary-container to-on-primary-container rounded-full shadow-[0px_8px_30px_rgba(234,107,30,0.4)] hover:scale-105 active:scale-95 transition-all duration-300">
+<span class="font-button-text text-button-text text-on-primary-container uppercase tracking-widest">Verify &amp; Enter</span>
+<span class="material-symbols-outlined text-on-primary-container">arrow_forward</span>
+</div>
+</button>
+</footer>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] lantern-glow rounded-full opacity-40 z-0 pointer-events-none"></div>
+<div class="fixed top-[20%] left-[-5%] w-[300px] h-[300px] lantern-glow rounded-full opacity-20 z-0 pointer-events-none"></div>
+</body></html>

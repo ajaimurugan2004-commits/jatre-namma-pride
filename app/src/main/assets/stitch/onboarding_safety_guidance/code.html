@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JATRE - Onboarding 03</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#2a2a2a",
+            "background": "#131313",
+            "error-container": "#93000a",
+            "surface-container": "#1f1f1f",
+            "tertiary-fixed": "#ffdcc3",
+            "surface-tint": "#ffb693",
+            "secondary-container": "#ffdb3c",
+            "surface": "#131313",
+            "surface-bright": "#393939",
+            "inverse-on-surface": "#303030",
+            "on-primary-container": "#4b1b00",
+            "inverse-surface": "#e2e2e2",
+            "secondary": "#fff9ef",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-secondary-fixed": "#221b00",
+            "secondary-fixed": "#ffe16d",
+            "on-tertiary": "#4d2600",
+            "surface-container-low": "#1b1b1b",
+            "on-primary-fixed-variant": "#7a3000",
+            "on-tertiary-container": "#432100",
+            "on-secondary-container": "#725f00",
+            "on-background": "#e2e2e2",
+            "outline-variant": "#584238",
+            "primary": "#ffb693",
+            "primary-fixed": "#ffdbcc",
+            "on-primary-fixed": "#351000",
+            "tertiary-fixed-dim": "#ffb77d",
+            "outline": "#a78b7e",
+            "on-surface": "#e2e2e2",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#131313",
+            "error": "#ffb4ab",
+            "on-primary": "#562000",
+            "on-secondary": "#3a3000",
+            "surface-container-highest": "#353535",
+            "on-error": "#690005",
+            "primary-fixed-dim": "#ffb693",
+            "inverse-primary": "#a04100",
+            "on-secondary-fixed-variant": "#544600",
+            "surface-variant": "#353535",
+            "on-tertiary-fixed": "#2f1500",
+            "on-surface-variant": "#e0c0b2",
+            "secondary-fixed-dim": "#e9c400",
+            "surface-container-lowest": "#0e0e0e",
+            "primary-container": "#ea6b1e",
+            "tertiary": "#ffb77d",
+            "tertiary-container": "#da7700"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-sm": "8px",
+            "stack-lg": "32px",
+            "unit": "8px",
+            "container-margin-desktop": "80px",
+            "gutter": "16px",
+            "container-margin-mobile": "20px",
+            "stack-md": "16px",
+            "section-gap": "64px"
+          },
+          "fontFamily": {
+            "label-caps": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "button-text": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "body-md": ["Inter"],
+            "display-lg": ["Playfair Display"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+            "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { background-color: #000000; color: #e2e2e2; -webkit-font-smoothing: antialiased; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.1);
+    }
+    .gold-glow { box-shadow: 0px 10px 40px rgba(255, 215, 0, 0.15); }
+    .lantern-glow {
+      background: radial-gradient(circle, rgba(234, 107, 30, 0.2) 0%, rgba(19, 19, 19, 0) 70%);
+    }
+    .sos-gradient {
+      background: linear-gradient(135deg, #ffb4ab 0%, #93000a 100%);
+      box-shadow: 0 0 30px rgba(255, 180, 171, 0.4);
+    }
+    .burnt-orange-btn {
+      background: linear-gradient(45deg, #ea6b1e, #7a3000);
+      box-shadow: 0 4px 20px rgba(234, 107, 30, 0.3);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="overflow-x-hidden">
+<!-- Suppression logic: Shell is hidden for transactional onboarding screens -->
+<main class="min-h-screen flex flex-col items-center justify-between py-12 px-container-margin-mobile relative overflow-hidden">
+<!-- Background Lantern Atmosphere -->
+<div class="absolute top-[-10%] left-[-20%] w-[80%] h-[60%] lantern-glow pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-20%] w-[80%] h-[60%] lantern-glow pointer-events-none opacity-40"></div>
+<!-- Header / Brand Anchor -->
+<div class="w-full flex justify-center z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold tracking-tighter text-primary bg-gradient-to-tr from-primary to-secondary-fixed bg-clip-text text-transparent">JATRE</h1>
+</div>
+</div>
+<!-- Visual Centerpiece: Bento-inspired Showcase -->
+<div class="w-full max-w-lg space-y-gutter z-10">
+<!-- Primary Feature Card: SOS & AI Guidance -->
+<div class="glass-card rounded-xl p-stack-lg relative overflow-hidden flex flex-col items-center text-center">
+<div class="mb-stack-lg relative">
+<!-- SOS Button Visualization -->
+<div class="w-24 h-24 rounded-full sos-gradient flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+</div>
+<!-- Pulse Rings -->
+<div class="absolute inset-0 border border-error/30 rounded-full animate-ping"></div>
+<div class="absolute inset-[-10px] border border-error/10 rounded-full"></div>
+</div>
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mb-2">Safety &amp; Smart Guidance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">
+          Experience the festivities with total peace of mind. Our AI companion guides you through every ritual safely.
+        </p>
+</div>
+<!-- Feature Grid -->
+<div class="grid grid-cols-2 gap-gutter">
+<!-- AI Guide Card -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col items-start gap-2">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface">AI CONCIERGE</p>
+<p class="text-[14px] leading-tight text-on-surface-variant">Real-time crowd navigation and heritage insights.</p>
+</div>
+<!-- 24/7 Support Card -->
+<div class="glass-card rounded-xl p-stack-md flex flex-col items-start gap-2">
+<div class="p-2 bg-secondary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary-container">shield_with_heart</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface">INSTANT SOS</p>
+<p class="text-[14px] leading-tight text-on-surface-variant">One-tap connection to festival marshals and emergency care.</p>
+</div>
+</div>
+<!-- Content Canvas: Map Mockup -->
+<div class="glass-card rounded-xl overflow-hidden h-32 relative group">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="A dark mode digital map interface showing a complex festival ground layout with glowing gold pathways and orange heatmaps for crowd density. The map uses a sophisticated color palette of deep blacks and luminous burnt orange markers, styled with a high-end luxury fintech aesthetic. Glowing icons represent different heritage landmarks and security points within the Kannada Jatre fair." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBioQeY0oT5HVHLL11LjJ9JkplJnSZFQQ6AxRTAOOGOCp2kEF3NLhWamjlbASfCjmX275fpk9U3DbfDWvlSO_oAS06zmHEjXT7qjEkVhNdxYMIHAI4vIYM4nhdYZoVwumJJufAgXu_kK3xYptI43RnEKovgInxfFxuN4acB5mb2___UaOZ3ZKp_4gMbEq_8fGQGc3WHzUBUC2hs_Vs426rcEgNvMnhW3WHV77-32C_YPJa_yRrgvpqM0s34IV0AZLWZ3eu1QuAiJleo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-80"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">near_me</span>
+<span class="font-label-caps text-label-caps text-on-surface">LIVE ROUTE TRACKING</span>
+</div>
+</div>
+</div>
+<!-- Action Section -->
+<div class="w-full max-w-lg space-y-stack-md z-10">
+<!-- Progress Bar -->
+<div class="flex justify-center gap-2 mb-stack-lg">
+<div class="h-1 w-8 rounded-full bg-primary/20"></div>
+<div class="h-1 w-8 rounded-full bg-primary/20"></div>
+<div class="h-1 w-12 rounded-full bg-primary"></div>
+</div>
+<button class="w-full burnt-orange-btn text-white py-4 rounded-xl font-button-text text-button-text transition-all active:scale-95">
+        Get Started
+      </button>
+<button class="w-full py-4 text-on-surface-variant font-button-text text-button-text hover:text-on-surface transition-colors">
+        Skip
+      </button>
+</div>
+</main>
+<!-- Decoration elements -->
+<div class="fixed top-1/4 right-0 w-64 h-64 bg-primary/5 blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-1/4 left-0 w-64 h-64 bg-secondary-container/5 blur-[120px] pointer-events-none"></div>
+</body></html>

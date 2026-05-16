@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "background": "#131313",
+                        "error-container": "#93000a",
+                        "surface-container": "#1f1f1f",
+                        "tertiary-fixed": "#ffdcc3",
+                        "surface-tint": "#ffb693",
+                        "secondary-container": "#ffdb3c",
+                        "surface": "#131313",
+                        "surface-bright": "#393939",
+                        "inverse-on-surface": "#303030",
+                        "on-primary-container": "#4b1b00",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary": "#fff9ef",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "on-secondary-fixed": "#221b00",
+                        "secondary-fixed": "#ffe16d",
+                        "on-tertiary": "#4d2600",
+                        "surface-container-low": "#1b1b1b",
+                        "on-primary-fixed-variant": "#7a3000",
+                        "on-tertiary-container": "#432100",
+                        "on-secondary-container": "#725f00",
+                        "on-background": "#e2e2e2",
+                        "outline-variant": "#584238",
+                        "primary": "#ffb693",
+                        "primary-fixed": "#ffdbcc",
+                        "on-primary-fixed": "#351000",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "outline": "#a78b7e",
+                        "on-surface": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "on-primary": "#562000",
+                        "on-secondary": "#3a3000",
+                        "surface-container-highest": "#353535",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#ffb693",
+                        "inverse-primary": "#a04100",
+                        "on-secondary-fixed-variant": "#544600",
+                        "surface-variant": "#353535",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-surface-variant": "#e0c0b2",
+                        "secondary-fixed-dim": "#e9c400",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-container": "#ea6b1e",
+                        "tertiary": "#ffb77d",
+                        "tertiary-container": "#da7700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "container-margin-desktop": "80px",
+                        "gutter": "16px",
+                        "container-margin-mobile": "20px",
+                        "stack-md": "16px",
+                        "section-gap": "64px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "button-text": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.1);
+        }
+        .lantern-glow {
+            background: radial-gradient(circle, rgba(234, 107, 30, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+        .button-primary-glow {
+            box-shadow: 0px 4px 20px rgba(234, 107, 30, 0.4);
+        }
+        .cinematic-overlay {
+            background: radial-gradient(circle at top right, rgba(255, 182, 147, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(218, 119, 0, 0.08) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden cinematic-overlay">
+<!-- Top Navigation Suppression: Not a top-level destination, prioritized for authentication focus -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-margin-mobile py-section-gap">
+<!-- Brand Identity Section -->
+<div class="relative w-full max-w-md mb-stack-lg text-center">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 lantern-glow rounded-full -z-10"></div>
+<img alt="Jatre Logo" class="w-32 h-32 mx-auto mb-stack-md drop-shadow-[0_0_15px_rgba(255,215,0,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJjZUwJopceE6gzj2NXNUXLS_ZwxajffT011qehU73VFipWwpzdW982mJQQ3ihd9oNK_5yKNrDq3CPoOwLLO2qS1UkPMbSgfj6JLSfD-cX__QvzQPsnC0M6tlfzCQcgcgZ1NiXadxOshfOw4Vx-KK_XPKFZNod7xPhssJqwd5jEjNKPmy5GxJQ0LNl-onIxDLTXQx1ruX4bM-ZQ323Vbwk6gbF9k_SNRgSqnBpelupDjOHRR1R6r1-m012S82Zgwv01hYRLLeDcnp-"/>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tighter mb-2">
+                JATRE
+            </h1>
+<p class="font-body-md text-on-surface-variant opacity-80">
+                Experience the heritage, modernly reimagined.
+            </p>
+</div>
+<!-- Authentication Card -->
+<div class="glass-card w-full max-w-md rounded-xl p-stack-lg flex flex-col gap-stack-md">
+<!-- Input Fields -->
+<div class="space-y-stack-md mb-2">
+<div class="relative group">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">Phone or Email</label>
+<input class="w-full bg-white/5 border-0 border-b-2 border-outline/30 focus:border-primary focus:ring-0 text-on-surface py-3 px-0 transition-all duration-300 placeholder:text-on-surface-variant/40 font-body-md" placeholder="Enter your credentials" type="text"/>
+</div>
+<div class="relative group">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">Password</label>
+<input class="w-full bg-white/5 border-0 border-b-2 border-outline/30 focus:border-primary focus:ring-0 text-on-surface py-3 px-0 transition-all duration-300 placeholder:text-on-surface-variant/40 font-body-md" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Login Action -->
+<button class="w-full bg-gradient-to-tr from-primary-container to-tertiary-container text-on-primary-container font-button-text text-button-text py-4 rounded-lg button-primary-glow active:scale-[0.98] transition-transform">
+                Login
+            </button>
+<!-- Divider -->
+<div class="flex items-center gap-4 my-2">
+<div class="h-[1px] flex-grow bg-white/10"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant/60">OR</span>
+<div class="h-[1px] flex-grow bg-white/10"></div>
+</div>
+<!-- Social/Secondary Actions -->
+<div class="flex flex-col gap-stack-md">
+<button class="w-full flex items-center justify-center gap-3 border border-outline/20 bg-white/5 hover:bg-white/10 text-on-surface font-button-text text-button-text py-4 rounded-lg transition-all">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="currentColor"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="currentColor"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="currentColor"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="currentColor"></path>
+</svg>
+                    Continue with Google
+                </button>
+<button class="w-full border border-primary/40 text-primary font-button-text text-button-text py-4 rounded-lg hover:bg-primary/5 transition-all">
+                    Create Account
+                </button>
+</div>
+<!-- Bottom Links -->
+<div class="mt-stack-md text-center">
+<a class="font-button-text text-button-text text-on-surface-variant/80 hover:text-primary transition-colors flex items-center justify-center gap-1" href="#">
+                    Skip Preview
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="mt-section-gap flex gap-4 opacity-30">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+</main>
+<!-- Footer Decoration -->
+<footer class="p-container-margin-mobile text-center opacity-40">
+<p class="font-label-caps text-label-caps tracking-widest text-on-surface-variant">© 2024 JATRE CULTURAL TECHNOLOGIES</p>
+</footer>
+</body></html>

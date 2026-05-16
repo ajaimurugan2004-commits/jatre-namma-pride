@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "605086841707",
+    "project_id": "jatre-namma-pride-a9ed8",
+    "storage_bucket": "jatre-namma-pride-a9ed8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:605086841707:android:34421b6afc2ed4b2bb2a2e",
+        "android_client_info": {
+          "package_name": "com.jatre.nammapride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaqTT-DA7rlNmlDSPUOS_MRwy7JZKS8TU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
